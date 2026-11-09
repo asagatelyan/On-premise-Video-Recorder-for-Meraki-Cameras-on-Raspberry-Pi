@@ -11,6 +11,7 @@ WorkingDirectory=/home/recorder/surveillance/recorder
 
 RuntimeDirectory=surveillance-buffer
 RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
 
 ExecStart=/usr/bin/python3 -u /home/recorder/surveillance/recorder/recorder.py
 
