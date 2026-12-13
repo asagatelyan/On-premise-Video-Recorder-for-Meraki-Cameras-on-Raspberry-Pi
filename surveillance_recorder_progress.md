@@ -1350,6 +1350,7 @@ Hits per hour outside recordings ("single" = isolated check, likely noise; clust
 - Those footage windows had already left the 600 s RAM buffer, which gave 3 partial events and 1 failed (`20261114-203756`, footage missing).
 - The buffer currently uses about 150 MB per 600 s in daytime. `/run` is 1.6 GB (18 % used); `/dev/shm` is 4 GB (empty); 6.9 GB RAM is available.
 - Fix option, not done yet: move the buffer to a larger tmpfs and raise `RETENTION` to about 25 min.
+- 2026-11-15: the user chose to leave this for later (10 min retention stays). The user removes temporary passwordless sudo now. Doing the RAM change later needs sudo again: recorder unit and restart.
 
 Problem: clips stopped 60 s after the last Meraki alert, because Meraki sends no further alerts while motion continues.
 
