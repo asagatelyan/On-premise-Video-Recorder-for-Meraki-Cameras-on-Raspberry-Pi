@@ -8,9 +8,9 @@ RequiresMountsFor=/mnt/camera-storage
 Type=simple
 User=recorder
 Group=recorder
-WorkingDirectory=/home/recorder/surveillance/archive
+WorkingDirectory=%h/surveillance/archive
 
-ExecStart=/usr/bin/python3 -u /home/recorder/surveillance/archive/archiver.py
+ExecStart=/usr/bin/python3 -u %h/surveillance/archive/archiver.py
 
 Restart=always
 RestartSec=5

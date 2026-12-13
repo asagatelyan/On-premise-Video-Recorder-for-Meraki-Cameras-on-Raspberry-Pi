@@ -29,7 +29,7 @@ import tomllib
 STORAGE_MOUNT = Path("/mnt/camera-storage")
 ARCHIVE_ROOT = STORAGE_MOUNT / "events"
 BUFFER = Path("/run/surveillance-buffer")
-TELEGRAM_CONFIG = Path("/home/recorder/surveillance/webhook/telegram_config.json")
+TELEGRAM_CONFIG = Path.home() / "surveillance/webhook/telegram_config.json"
 SETTINGS_FILE = Path(__file__).resolve().parent / "settings.toml"
 LOCAL_TZ = ZoneInfo("Europe/Prague")
 VIEWER_BASE_URL = "http://raspberry.local:8080"

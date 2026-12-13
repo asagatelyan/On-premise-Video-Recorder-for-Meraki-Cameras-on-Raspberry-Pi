@@ -4,7 +4,8 @@
 set -euo pipefail
 
 BACKUP="${1:?usage: pi/rollback.sh backup-YYYYMMDD-HHMMSS}"
-HOST="${PI_HOST:-username@raspberry.local}"
+PI_USER="${PI_USER:-recorder}"
+HOST="${PI_HOST:-${PI_USER}@raspberry.local}"
 KEY="${PI_KEY:-$HOME/.ssh/example_ssh_key}"
 
 [[ "$BACKUP" =~ ^backup-[0-9]{8}-[0-9]{6}$ ]] || { echo "invalid backup name"; exit 2; }

@@ -8,9 +8,9 @@ RequiresMountsFor=/mnt/camera-storage
 Type=simple
 User=recorder
 Group=recorder
-WorkingDirectory=/home/recorder/surveillance/archive
+WorkingDirectory=%h/surveillance/archive
 
-ExecStart=/home/recorder/surveillance/webhook/.venv/bin/gunicorn --workers 1 --threads 8 --bind 0.0.0.0:8080 viewer:app
+ExecStart=%h/surveillance/webhook/.venv/bin/gunicorn --workers 1 --threads 8 --bind 0.0.0.0:8080 viewer:app
 
 Restart=always
 RestartSec=5

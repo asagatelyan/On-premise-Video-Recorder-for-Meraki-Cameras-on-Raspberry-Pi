@@ -6,7 +6,8 @@
 # An existing ~/surveillance/archive/settings.toml on the Pi is never overwritten.
 set -euo pipefail
 
-HOST="${PI_HOST:-username@raspberry.local}"
+PI_USER="${PI_USER:-recorder}"
+HOST="${PI_HOST:-${PI_USER}@raspberry.local}"
 KEY="${PI_KEY:-$HOME/.ssh/example_ssh_key}"
 SSH=(ssh -i "$KEY" -o IdentitiesOnly=yes -o ConnectTimeout=10 "$HOST")
 SCP=(scp -q -i "$KEY" -o IdentitiesOnly=yes -o ConnectTimeout=10)
@@ -67,7 +68,7 @@ step "5/6 Install and restart ${SERVICES[*]}"
   cp archive/events.py archive/archiver.py archive/viewer.py archive/check_motion.py ~/surveillance/archive/
   if [ -f ~/surveillance/archive/settings.toml ]; then echo 'settings.toml exists on the Pi, kept as is'; else cp archive/settings.toml ~/surveillance/archive/; echo 'settings.toml installed'; fi
   cp webhook/app.py ~/surveillance/webhook/
-  sudo install -d -o recorder -g recorder -m 755 /mnt/camera-storage/motion-log
+  sudo install -d -o '$PI_USER' -g '$PI_USER' -m 755 /mnt/camera-storage/motion-log
   sudo systemctl restart ${SERVICES[*]}
   rm -rf $STAGE"
 

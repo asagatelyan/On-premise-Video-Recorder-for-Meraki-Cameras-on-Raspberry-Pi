@@ -172,7 +172,7 @@ two-camera event of about 2 minutes is roughly 60 MB.
 ## Deploy
 
 Run from the Mac. The script uses SSH key `~/.ssh/example_ssh_key` and host
-`username@raspberry.local` (override with `PI_KEY` and `PI_HOST`), and needs
+`recorder@raspberry.local` (override with `PI_USER`, `PI_KEY` and `PI_HOST`), and needs
 temporary passwordless sudo on the Pi.
 
 ```bash

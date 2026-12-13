@@ -7,9 +7,8 @@ Wants=network-online.target
 Type=simple
 User=recorder
 Group=recorder
-WorkingDirectory=/home/recorder/surveillance/webhook
-Environment=HOME=/home/recorder
-ExecStart=/home/recorder/surveillance/webhook/.venv/bin/gunicorn --workers 1 --bind 127.0.0.1:5001 --access-logfile - app:app
+WorkingDirectory=%h/surveillance/webhook
+ExecStart=%h/surveillance/webhook/.venv/bin/gunicorn --workers 1 --bind 127.0.0.1:5001 --access-logfile - app:app
 Restart=always
 RestartSec=5
 
